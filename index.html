@@ -28,7 +28,7 @@
   h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1rem; }
   h3 { font-size: 1.35rem; }
   p + p { margin-top: .8em; }
-  .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+  .wrap { width: min(1040px, calc(100% - clamp(48px, 8vw, 112px))); margin-inline: auto; }
   .top { border-bottom: 1px solid var(--line); }
   .top .wrap, .top nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; }
   .top .wrap { justify-content: space-between; padding-block: 1rem; }
@@ -53,20 +53,21 @@
   .reset { border: 0; background: transparent; color: var(--purple); padding: .25rem 0; text-decoration: underline; }
   main > .section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
   .intro { max-width: 65ch; color: var(--muted); margin-bottom: 1.3rem; }
-  .deck { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1rem; margin-top: 1.5rem; align-items: start; }
+  .deck { margin-top: 1.5rem; }
   .deck img, .gallery img { border: 1px solid var(--line); border-radius: .8rem; }
   figcaption { margin-top: .45rem; font-size: .9rem; color: var(--muted); }
   .team, .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .card { background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.6rem); }
   .card ul { margin-bottom: 0; padding-left: 1.2rem; }
-  .role { color: var(--purple); font-weight: 750; margin-bottom: .4rem; }
+  .team h3 { color: var(--purple); }
+  .posts time { display: block; margin-bottom: .4rem; color: var(--purple); font-size: .9rem; font-weight: 700; }
   .shared { margin-top: 1rem; }
   .posts { display: grid; gap: .9rem; }
   .posts h3 { margin-bottom: .55rem; }
   .pending { padding: 1rem 1.2rem; border: 1px dashed #a498b8; border-radius: .8rem; color: var(--muted); }
   footer { border-top: 1px solid var(--line); padding-block: 1.25rem; color: var(--muted); }
   @media (max-width: 670px) {
-    .hero, .team, .deck { grid-template-columns: 1fr; }
+    .hero, .team { grid-template-columns: 1fr; }
     .poll { transform: none; margin-inline: 0; }
     .top nav { gap: .45rem .85rem; font-size: .9rem; }
   }
@@ -117,20 +118,11 @@
     <p class="intro">We wanted voting to feel as quick as picking a side. Our proposal paired a two-choice poll feed with optional attachments, adjustable tilt controls, and shareable results.</p>
     <div class="actions">
       <a class="button" href="assets/tilt-pitch.pdf">Open the pitch slides (PDF)</a>
-      <a href="assets/tilt-project-plan.pdf">Read the project plan (PDF)</a>
     </div>
     <div class="deck">
       <figure>
-        <a href="assets/pitch-1.webp"><img src="assets/pitch-1.webp" alt="Tilt project proposal cover" loading="lazy" width="1600" height="900"></a>
-        <figcaption>Project proposal</figcaption>
-      </figure>
-      <figure>
         <a href="assets/pitch-2.webp"><img src="assets/pitch-2.webp" alt="Pitch mockups showing sign-in, voting, results, poll creation, and settings" loading="lazy" width="1600" height="900"></a>
         <figcaption>App interface mockups from the pitch</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/pitch-3.webp"><img src="assets/pitch-3.webp" alt="Pitch slide outlining the idea, proposed features, and team roles" loading="lazy" width="1600" height="900"></a>
-        <figcaption>Feature proposal and team roles</figcaption>
       </figure>
     </div>
   </section>
@@ -140,7 +132,6 @@
     <p class="intro">Our division of work from the pitch and implementation plan.</p>
     <div class="team">
       <article class="card">
-        <p class="role">Developer A</p>
         <h3>Sofia Cordovez</h3>
         <ul>
           <li>App navigation, Create Poll form, and draft handling</li>
@@ -149,16 +140,16 @@
         </ul>
       </article>
       <article class="card">
-        <p class="role">Developer B</p>
         <h3>Sarah Costa</h3>
         <ul>
           <li>Tilt’s theme, reusable UI components, Discover, My Polls, and Poll Details</li>
           <li>Firestore connections for those screens, voting results, and Android result sharing</li>
           <li>DataStore settings, in-app camera capture and preview, and swipe navigation</li>
+          <li>Google sign-in <em>(*adjusted from original pitch)</em></li>
         </ul>
       </article>
     </div>
-    <p class="shared"><strong>Shared work</strong> included merge checkpoints, tilt and swipe integration, testing, polish, and preparing the demo and README. The pitch assigned Google sign-in to Sofia, and the implementation plan later listed it under Sarah.</p>
+    <p class="shared"><strong>Shared work</strong> included merge checkpoints, tilt and swipe integration, testing, polish, and preparing the demo and README.</p>
   </section>
 
   <section class="section" id="updates" aria-labelledby="updates-title">
@@ -168,23 +159,42 @@
       <!-- Add new milestone articles at the top. Include the date, what changed,
            what you tested, and an optional relative link to the milestone PDF. -->
       <article class="card">
+        <time datetime="2026-12-08">December 8, 2026</time>
         <h3>Final handoff</h3>
         <p>We kept the in-app camera capture and preview. Uploading and attaching pictures to published polls requires a billing-enabled Firebase Storage setup, so the free-plan build supports posting polls without photos.</p>
       </article>
       <article class="card">
-        <h3>Feature integration</h3>
-        <p>We added Android’s share sheet for sending poll results, DataStore preferences for theme and tilt controls, camera capture and retake, and swipe navigation for skipping or moving to the next poll.</p>
-        <p>The planned joint checkpoint covered how the camera, songs, settings, sharing, sign-in, and gestures work together.</p>
+        <time datetime="2026-12-05">December 5, 2026</time>
+        <h3>Song search and tilt voting</h3>
+        <p>Sofia added iTunes song search, the rule that a poll can have either a photo or a song, and voting by tilting the phone.</p>
       </article>
       <article class="card">
-        <h3>Core polling and Firestore</h3>
-        <p>We connected Discover to Firestore, wired answer buttons to live results, and connected My Polls and Poll Details to saved polls. The two-account checkpoint was designed to test posting, voting on someone else’s poll, seeing the results, and deleting your own poll.</p>
+        <time datetime="2026-12-03">December 3, 2026</time>
+        <h3>Google sign-in and polish</h3>
+        <p>Sarah integrated Google sign-in, made small UI improvements, and updated the README.</p>
       </article>
       <article class="card">
-        <h3>Screen flow and first UI pass</h3>
-        <p>We started with Tilt’s colors and reusable components, then built Discover, results, My Polls, and Poll Details with sample data. The first merge checkpoint focused on running the combined app and navigating between screens.</p>
+        <time datetime="2026-12-02">December 2, 2026</time>
+        <h3>Camera, settings, sharing, and swipe</h3>
+        <p>Sarah added in-app camera capture and preview, a settings screen, and result sharing through Android’s share sheet. She also added swipe-up navigation to skip or move to the next poll.</p>
       </article>
       <article class="card">
+        <time datetime="2026-11-17">November 17, 2026</time>
+        <h3>Color refinement</h3>
+        <p>Sofia updated the app’s colors to a more neutral palette.</p>
+      </article>
+      <article class="card">
+        <time datetime="2026-11-16">November 16, 2026</time>
+        <h3>Theme and first UI pass</h3>
+        <p>Sarah added the app theme, poll UI, and Discover screen.</p>
+      </article>
+      <article class="card">
+        <time datetime="2026-11-12">November 12, 2026</time>
+        <h3>Project setup</h3>
+        <p>Sofia set up the Android project and began implementing her core features.</p>
+      </article>
+      <article class="card">
+        <time datetime="2026-10-27">October 27, 2026</time>
         <h3>Idea and pitch</h3>
         <p>We started with yes/no polls and expanded the idea to two custom answers. We mapped the experience from sign-in and Discover to voting, results, poll creation, and settings.</p>
         <p><a href="#pitch">See the proposal and interface mockups</a></p>
