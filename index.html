@@ -56,7 +56,7 @@
   .deck { margin-top: 1.5rem; }
   .deck img, .gallery img { border: 1px solid var(--line); border-radius: .8rem; }
   figcaption { margin-top: .45rem; font-size: .9rem; color: var(--muted); }
-  .team, .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .card { background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.6rem); }
   .card ul { margin-bottom: 0; padding-left: 1.2rem; }
   .team h3 { color: var(--purple); }
@@ -64,7 +64,15 @@
   .shared { margin-top: 1rem; }
   .posts { display: grid; gap: .9rem; }
   .posts h3 { margin-bottom: .55rem; }
-  .pending { padding: 1rem 1.2rem; border: 1px dashed #a498b8; border-radius: .8rem; color: var(--muted); }
+  .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+  .gallery a { display: block; border-radius: .8rem; }
+  .gallery img { width: 100%; aspect-ratio: 9 / 20; object-fit: contain; background: var(--white); }
+  @media (max-width: 800px) {
+    .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  }
   footer { border-top: 1px solid var(--line); padding-block: 1.25rem; color: var(--muted); }
   @media (max-width: 670px) {
     .hero, .team { grid-template-columns: 1fr; }
@@ -96,6 +104,7 @@
       <p>Tilt is an Android app for quick decisions. Post a question with two custom answers, vote by tilting left or right or tapping a choice, and see how everyone voted. Swipe up to skip or move on to the next poll.</p>
       <div class="actions">
         <a class="button" href="#updates">Read the project blog</a>
+        <a class="button" href="assets/tilt.apk" download>Download Tilt for Android</a>
         <a href="#pitch">See the pitch</a>
       </div>
     </div>
@@ -204,19 +213,50 @@
 
   <section class="section" id="screenshots" aria-labelledby="screenshots-title">
     <h2 id="screenshots-title">Final screenshots</h2>
-    <p class="pending">Final app screenshots will be added here.</p>
-    <!-- Upload screenshots to assets/ and remove the pending paragraph above.
     <div class="gallery">
       <figure>
-        <img src="assets/discover.png" alt="Discover screen showing a poll and its two answer choices" loading="lazy">
-        <figcaption>Discover and vote</figcaption>
+        <a href="assets/screenshots/login.webp" aria-label="View full screenshot: Sign in">
+          <img src="assets/screenshots/login.webp" alt="Tilt login screen with email, password, and Google sign-in options" width="598" height="1340" loading="lazy">
+        </a>
+        <figcaption>Sign in</figcaption>
       </figure>
       <figure>
-        <img src="assets/results.png" alt="Results screen showing vote percentages for both answers" loading="lazy">
-        <figcaption>Results after voting</figcaption>
+        <a href="assets/screenshots/dark-mode.webp" aria-label="View full screenshot: Vote in dark mode">
+          <img src="assets/screenshots/dark-mode.webp" alt="Discover screen in dark mode with cake and ice cream as poll choices" width="534" height="1214" loading="lazy">
+        </a>
+        <figcaption>Vote in dark mode</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/screenshots/music-poll.webp" aria-label="View full screenshot: Music and poll results">
+          <img src="assets/screenshots/music-poll.webp" alt="Discover poll showing a song attachment, a selected answer, and tied results" width="544" height="1218" loading="lazy">
+        </a>
+        <figcaption>Music and poll results</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/screenshots/create-poll.webp" aria-label="View full screenshot: Create a poll">
+          <img src="assets/screenshots/create-poll.webp" alt="New poll form with fields for a question and two answers" width="550" height="1220" loading="lazy">
+        </a>
+        <figcaption>Create a poll</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/screenshots/photo-preview.webp" aria-label="View full screenshot: Camera preview">
+          <img src="assets/screenshots/photo-preview.webp" alt="Captured photo preview with Retake and Use Photo buttons" width="548" height="1162" loading="lazy">
+        </a>
+        <figcaption>Camera preview</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/screenshots/my-polls.webp" aria-label="View full screenshot: My Polls">
+          <img src="assets/screenshots/my-polls.webp" alt="List of the user’s polls with vote counts and result bars" width="552" height="1220" loading="lazy">
+        </a>
+        <figcaption>My Polls</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/screenshots/settings.webp" aria-label="View full screenshot: Settings">
+          <img src="assets/screenshots/settings.webp" alt="Appearance, tilt voting, and tilt sensitivity controls" width="550" height="1216" loading="lazy">
+        </a>
+        <figcaption>Settings</figcaption>
       </figure>
     </div>
-    -->
   </section>
 </main>
 <footer><div class="wrap">Tilt · Sarah Costa and Sofia Cordovez · Mobile App Development</div></footer>
